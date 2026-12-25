@@ -15,19 +15,19 @@ I build practical AI products — RAG document chat, LLM applications, voice AI,
 
 ## Featured Work — Real-Time AI Voice Platform (Yoeki Soft)
 
-At Yoeki Soft, I'm building a real-time AI voice calling platform that holds live phone conversations end to end. The speech layer runs on **open-source STT/TTS models** — no third-party speech APIs for this platform — with **model fine-tuning** to improve recognition and voice quality for our use cases. Telephony is handled through **Asterisk**, **Redis** manages session and conversation state, and audio flows through a **real-time streaming pipeline** so the agent can listen, reason and respond within the flow of a natural call.
+At Yoeki Soft, I'm building a real-time AI voice calling platform that holds live phone conversations end to end. The speech layer runs on **open-source STT/TTS models** — no third-party speech APIs for this platform — with **model fine-tuning** to improve recognition and voice quality for our use cases. Telephony is handled through **Asterisk**, **Redis** manages session and conversation state, and audio flows through a **real-time streaming pipeline**, with **LLM serving/inference powered by vLLM**, so the agent can listen, reason and respond within the flow of a natural call.
 
 ```mermaid
 flowchart LR
     Caller([Caller]) --> Asterisk[Asterisk<br/>telephony]
     Asterisk --> STT[STT<br/>open-source, fine-tuned]
-    STT --> LLM[LLM / agent logic]
+    STT --> LLM[LLM / agent logic<br/>vLLM inference]
     LLM --> TTS[TTS<br/>open-source]
     TTS --> Caller
     LLM <--> Redis[(Redis<br/>session state)]
 ```
 
-**Skills:** Voice AI · Asterisk · Redis · model fine-tuning · real-time streaming
+**Skills:** Voice AI · Asterisk · Redis · model fine-tuning · real-time streaming · vLLM inference
 
 > Code is company IP on a private office repository, so not public here — happy to discuss architecture and design decisions in interviews.
 
@@ -42,7 +42,7 @@ flowchart LR
 ## Skills
 
 - **AI / ML:** RAG, LLM applications, LangChain, embeddings, FAISS, prompt engineering, NLP, voice AI (STT/TTS), model fine-tuning
-- **Voice & real-time:** Asterisk telephony, Redis session/state management, real-time streaming pipelines
+- **Voice & real-time:** Asterisk telephony, Redis session/state management, real-time streaming pipelines, vLLM inference
 - **Backend & web:** Python, FastAPI, REST APIs, JWT authentication, Next.js, TypeScript
 - **Data:** SQL, Power BI, Excel, Pandas, NumPy, Selenium web scraping
 - **Cloud & tools:** GCP, Git, GitHub, Vercel
