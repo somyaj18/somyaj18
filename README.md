@@ -13,6 +13,24 @@ I build practical AI products — RAG document chat, LLM applications, voice AI,
 - **Data Analyst Intern, MENTORTCA** — Power BI, SQL and Excel analysis, including Uber trip analysis and HR dashboards.
 - **Education:** B.Tech in Computer Science & Engineering (AI & ML), TMU, 2025.
 
+## Featured Work — Real-Time AI Voice Platform (Yoeki Soft)
+
+At Yoeki Soft, I'm building a real-time AI voice calling platform that holds live phone conversations end to end. The speech layer runs on **open-source STT/TTS models** — no third-party speech APIs for this platform — with **model fine-tuning** to improve recognition and voice quality for our use cases. Telephony is handled through **Asterisk**, **Redis** manages session and conversation state, and audio flows through a **real-time streaming pipeline** so the agent can listen, reason and respond within the flow of a natural call.
+
+```mermaid
+flowchart LR
+    Caller([Caller]) --> Asterisk[Asterisk<br/>telephony]
+    Asterisk --> STT[STT<br/>open-source, fine-tuned]
+    STT --> LLM[LLM / agent logic]
+    LLM --> TTS[TTS<br/>open-source]
+    TTS --> Caller
+    LLM <--> Redis[(Redis<br/>session state)]
+```
+
+**Skills:** Voice AI · Asterisk · Redis · model fine-tuning · real-time streaming
+
+> Code is company IP on a private office repository, so not public here — happy to discuss architecture and design decisions in interviews.
+
 ## Featured projects
 
 | Project | What it does | Stack |
@@ -23,7 +41,8 @@ I build practical AI products — RAG document chat, LLM applications, voice AI,
 
 ## Skills
 
-- **AI / ML:** RAG, LLM applications, LangChain, embeddings, FAISS, prompt engineering, NLP, voice AI (STT/TTS)
+- **AI / ML:** RAG, LLM applications, LangChain, embeddings, FAISS, prompt engineering, NLP, voice AI (STT/TTS), model fine-tuning
+- **Voice & real-time:** Asterisk telephony, Redis session/state management, real-time streaming pipelines
 - **Backend & web:** Python, FastAPI, REST APIs, JWT authentication, Next.js, TypeScript
 - **Data:** SQL, Power BI, Excel, Pandas, NumPy, Selenium web scraping
 - **Cloud & tools:** GCP, Git, GitHub, Vercel
